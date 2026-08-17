@@ -17,6 +17,7 @@ import { balanceSheet } from '../src/reports/balanceSheet';
 import { cashFlow } from '../src/reports/cashFlow';
 import { profitAndLoss } from '../src/reports/pnl';
 import { setupTestDb, teardownTestDb } from './helpers/db';
+import { expectReconcileClean } from './helpers/reconcile';
 
 const KAPITAL = soms(500_000_000);
 
@@ -81,4 +82,6 @@ describe('S3 — investor kapitali', () => {
     const bs = await balanceSheet(utcDate(2026, 1, 31));
     expect(bs.accounts[A.TAQSIMLANMAGAN_FOYDA].balance).toBe(0);
   });
+
+  it('reconcile toza', expectReconcileClean);
 });

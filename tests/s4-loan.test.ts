@@ -21,6 +21,7 @@ import { balanceSheet } from '../src/reports/balanceSheet';
 import { cashFlow } from '../src/reports/cashFlow';
 import { profitAndLoss } from '../src/reports/pnl';
 import { setupTestDb, teardownTestDb } from './helpers/db';
+import { expectReconcileClean } from './helpers/reconcile';
 
 const KREDIT = soms(200_000_000);
 const FOIZ = soms(3_000_000);
@@ -95,4 +96,6 @@ describe('S4 — kredit', () => {
     expect(debit).toBe(credit);
     expect(debit).toBe(soms(12_000_000));
   });
+
+  it('reconcile toza', expectReconcileClean);
 });

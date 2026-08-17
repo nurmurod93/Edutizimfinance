@@ -17,6 +17,7 @@ import { balanceSheet } from '../src/reports/balanceSheet';
 import { cashFlow } from '../src/reports/cashFlow';
 import { profitAndLoss } from '../src/reports/pnl';
 import { setupTestDb, teardownTestDb } from './helpers/db';
+import { expectReconcileClean } from './helpers/reconcile';
 
 const OYLIK = soms(8_000_000);
 
@@ -83,4 +84,6 @@ describe('S2 — ish haqi', () => {
     expect(jan.equity.retainedEarnings).toBe(-OYLIK);
     expect(feb.equity.retainedEarnings).toBe(-OYLIK);
   });
+
+  it('reconcile toza', expectReconcileClean);
 });

@@ -16,6 +16,7 @@ import { balanceSheet } from '../src/reports/balanceSheet';
 import { cashFlow } from '../src/reports/cashFlow';
 import { profitAndLoss } from '../src/reports/pnl';
 import { setupTestDb, teardownTestDb } from './helpers/db';
+import { expectReconcileClean } from './helpers/reconcile';
 
 const OYLIK = soms(600_000);
 const JAMI = soms(1_800_000);
@@ -101,4 +102,6 @@ describe('S1 — oldindan to\'lov', () => {
     expect(bs.equity.currentPeriodEarnings).toBe(0); // mart yopilgan
     expect(bs.assets.total).toBe(bs.liabilities.total + bs.equity.total);
   });
+
+  it('reconcile toza', expectReconcileClean);
 });
