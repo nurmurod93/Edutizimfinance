@@ -1,0 +1,33 @@
+{
+  "name": "edutizim-finance",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "seed": "tsx src/scripts/seed.ts",
+    "reconcile": "tsx src/scripts/reconcile.ts",
+    "bench": "tsx src/scripts/bench.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "dev": "concurrently -n api,web \"tsx watch src/api/server.ts\" \"npm --prefix web run dev\"",
+    "dev:api": "tsx watch src/api/server.ts"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongoose": "^8.9.5"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.10.7",
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^3.2.7"
+  }
+}
