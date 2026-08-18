@@ -41,6 +41,10 @@ const journalEntrySchema = new Schema<JournalEntryDoc>(
     sourceType: { type: String, required: true },
     sourceId: { type: String, required: false },
     description: { type: String, required: true },
+    // Storno provodkasi bo'lsa — bekor qilingan provodkaning _id si.
+    // Jurnal APPEND-ONLY: yozilgan provodka o'zgartirilmaydi va o'chirilmaydi,
+    // xato faqat teskari provodka bilan yopiladi.
+    reversalOf: { type: String, required: false },
     lines: { type: [lineSchema], required: true },
   },
   {

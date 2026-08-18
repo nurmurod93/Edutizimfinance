@@ -111,6 +111,7 @@ export function validateEntry(input: JournalEntryInput): JournalEntryDoc {
     sourceType,
     sourceId: input.sourceId,
     description,
+    reversalOf: input.reversalOf,
     lines,
   };
 }

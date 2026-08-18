@@ -35,6 +35,21 @@ export async function isMonthClosed(period: Period): Promise<boolean> {
   return (await JournalEntry.countDocuments({ period, entryType: 'closing' })) > 0;
 }
 
+/**
+ * Oyni QAYTA OCHISH — shu oyning closing entry'sini o'chiradi.
+ *
+ * Bu jurnaldagi yagona ruxsat etilgan o'chirish amali va u ataylab shunday:
+ * yopilgan oyga yangi provodka qo'shilsa, 3-tenglik (sof foyda = Δ3900) buziladi.
+ * Shuning uchun tartib qat'iy: oyni qayta och → tuzat → qayta yop.
+ * Closing entry hosila yozuv — u boshqa provodkalardan hisoblanadi, ya'ni uni
+ * o'chirish hech qanday BIRLAMCHI ma'lumotni yo'qotmaydi.
+ */
+export async function reopenMonth(period: Period): Promise<{ deleted: number }> {
+  assertPeriod(period);
+  const result = await JournalEntry.deleteMany({ period, entryType: 'closing' });
+  return { deleted: result.deletedCount ?? 0 };
+}
+
 export async function closeMonth(period: Period): Promise<CloseResult> {
   assertPeriod(period);
   if (await isMonthClosed(period)) {

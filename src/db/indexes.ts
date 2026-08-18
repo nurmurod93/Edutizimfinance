@@ -15,6 +15,8 @@ export const JOURNAL_INDEXES: IndexDescription[] = [
   { key: { entryType: 1, period: 1 }, name: 'entryType_1_period_1' },
   { key: { 'lines.accountCode': 1, date: 1 }, name: 'lines.accountCode_1_date_1' },
   { key: { sourceType: 1, sourceId: 1 }, name: 'sourceType_1_sourceId_1' },
+  // Storno: "bu provodka allaqachon bekor qilinganmi?" tekshiruvi uchun.
+  { key: { reversalOf: 1 }, name: 'reversalOf_1', sparse: true },
 ];
 
 export async function ensureIndexes(): Promise<void> {

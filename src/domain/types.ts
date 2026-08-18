@@ -56,6 +56,8 @@ export interface JournalEntryInput {
   sourceType: SourceType;
   sourceId?: string;
   description: string;
+  /** Storno bo'lsa — bekor qilinayotgan provodkaning _id si. */
+  reversalOf?: string;
   lines: JournalLine[];
 }
 
@@ -67,5 +69,6 @@ export interface JournalEntryDoc {
   sourceType: SourceType;
   sourceId?: string;
   description: string;
+  reversalOf?: string;
   lines: JournalLine[];
 }
