@@ -247,7 +247,7 @@ describe('Yopilgan davr qulfi', () => {
     expect(list.items).toHaveLength(1);
     const { status, body } = await post(`/api/journal/${list.items[0]._id}/reverse`);
     expect(status).toBe(409);
-    expect(body.error).toContain('qayta ochish');
+    expect(body.error).toContain('yopilgan');
   });
 
   it('ikkinchi marta yopilmaydi (409)', async () => {
